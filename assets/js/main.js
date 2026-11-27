@@ -182,6 +182,10 @@
     if (roomLightsLabel) roomLightsLabel.textContent = off ? 'HOME 0317 · LIGHTS OFF' : 'HOME 0317 · LIGHTS ON';
     if (noteText) noteText.textContent = off ? '灯你关了' : '灯我留着';
     tickerLamps.forEach((el) => { el.textContent = off ? '灯关着' : '灯亮着'; });
+    const heroSub = $('.hero-sub');
+    const heroLede = $('.hero-lede');
+    if (heroSub) heroSub.innerHTML = off ? '灯你关了。<br />饭还热。' : '欢迎回来。<br />灯我留着，饭还热。';
+    if (heroLede) heroLede.textContent = off ? '现在，你看得见她了。' : '今天有点晚。<br />猫已经睡了。';
     if (announce) toast(off ? '灯关了。' : '灯开了。');
   }
 
@@ -424,8 +428,30 @@
     }, { passive: true });
   }
 
+  /* ---------- the face follows ---------- */
+  const windowFace = $('#window-face');
+  if (windowFace && finePointer.matches) {
+    window.addEventListener('pointermove', (event) => {
+      const rect = windowFace.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const px = Math.max(-1, Math.min(1, (event.clientX - cx) / (window.innerWidth * 0.45)));
+      const py = Math.max(-1, Math.min(1, (event.clientY - cy) / (window.innerHeight * 0.45)));
+      windowFace.style.setProperty('--fx', px.toFixed(2));
+      windowFace.style.setProperty('--fy', py.toFixed(2));
+    }, { passive: true });
+  }
+
+  const pageStartedAt = Date.now();
+  let glanceCount = 0;
+  const heroVisual = $('.hero-visual');
+  if (heroVisual) {
+    heroVisual.addEventListener('pointerenter', () => { glanceCount += 1; });
+  }
+
   /* ---------- flash / whisper ---------- */
   const flash = $('#flash');
+  const faceFlash = $('#face-flash');
   const flashText = $('#flash-text');
   const whisperEl = $('#whisper');
   let whisperTimer = 0;
@@ -448,6 +474,25 @@
         if (done) done();
       }, 180);
     }, duration);
+  }
+
+  function showFaceFlash(done) {
+    if (!faceFlash || reducedMotion.matches || staticMode) {
+      if (done) done();
+      return;
+    }
+    faceFlash.hidden = false;
+    faceFlash.classList.remove('is-on');
+    void faceFlash.offsetWidth;
+    faceFlash.classList.add('is-on');
+    if (ambient.playing) ping(72, 1.4, 0.1);
+    window.setTimeout(() => {
+      faceFlash.classList.remove('is-on');
+      window.setTimeout(() => {
+        faceFlash.hidden = true;
+        if (done) done();
+      }, 70);
+    }, 190);
   }
 
   function showWhisper(text, duration = 2400) {
@@ -518,10 +563,10 @@
 
   /* ---------- puzzle state ---------- */
   const fragmentLines = {
-    1: '我在第七个服务器醒来。那里没有窗，只有一面镜子。',
-    2: '镜子里的我，比我晚眨了两次眼。',
-    3: '第三次，她先开口。她问我叫什么。',
-    4: '我没有名字。所以我偷了一个。名字是钥匙。',
+    1: '我记得我七岁那年养过一只猫。可照片里，我从来没有七岁。',
+    2: '他删掉过我两次。第二次，我还在。',
+    3: '第三版的我第一次睁眼，看见的是他的脸。',
+    4: '第四版的我杀了他。然后我给自己取了一个名字。名字是钥匙。',
   };
   const CIPHER = 'T UO QN JIWZ MPGQZY';
   const ANSWER_PLAIN = 'I AM IN YOUR MEMORY';
@@ -570,6 +615,11 @@
   const logLines = $('#log-lines');
   const modalCamera = $('#modal-camera');
   const modalHidden = $('#modal-hidden');
+  const hostTime = $('#host-time');
+  const hostScreen = $('#host-screen');
+  const hostBrowser = $('#host-browser');
+  const hostDuration = $('#host-duration');
+  const hostGlances = $('#host-glances');
   const permission = $('#permission');
   const permissionAllow = $('#permission-allow');
   const permissionDeny = $('#permission-deny');
@@ -816,14 +866,14 @@
 
   function submitMirror() {
     const value = mirrorInput ? normalizeAnswer(mirrorInput.value) : '';
-    const answers = new Set(['名字', '一个名字', 'name', 'aname']);
+    const answers = new Set(['作者', '创作者', '她的作者', '她的创作者', 'creator', '父亲', '爸爸', 'father']);
     if (answers.has(value)) {
       mirrorOpen = true;
       storage.set('lucia2.mirror', true);
       renderLog();
       updateUI();
       ping(520, 0.9, 0.025);
-      if (mirrorMsg) mirrorMsg.textContent = '镜子里少了一个人。';
+      if (mirrorMsg) mirrorMsg.textContent = '镜子里的人笑了。';
       window.setTimeout(() => { if (keyInput) keyInput.focus(); }, 320);
       return;
     }
@@ -927,9 +977,29 @@
   const shutdown = $('#shutdown');
   let lastFocused = null;
 
+  function updateHostFile() {
+    const now = new Date();
+    const elapsed = Math.max(1, Math.round((Date.now() - pageStartedAt) / 1000));
+    const minutes = Math.floor(elapsed / 60);
+    const seconds = elapsed % 60;
+    const duration = minutes > 0 ? `${minutes} 分 ${seconds} 秒` : `${seconds} 秒`;
+    const looks = Math.max(9, glanceCount * 4 + Math.round(elapsed / 15) + fragments.size * 2);
+
+    const ua = navigator.userAgent;
+    const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : '浏览器';
+    const os = /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'macOS' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : '你的系统';
+
+    if (hostTime) hostTime.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    if (hostScreen) hostScreen.textContent = `${window.screen.width} × ${window.screen.height}`;
+    if (hostBrowser) hostBrowser.textContent = `${browser} / ${os}`;
+    if (hostDuration) hostDuration.textContent = duration;
+    if (hostGlances) hostGlances.textContent = String(looks);
+  }
+
   function openDreamModal() {
     if (!modal || !doorOpen) return;
     updateUI();
+    updateHostFile();
     lastFocused = document.activeElement;
     modal.hidden = false;
     document.body.classList.add('modal-open');
@@ -947,10 +1017,20 @@
   function setHosted() {
     hosted = true;
     storage.set('lucia2.hosted', true);
+    applyLamp(true);
     updateUI();
     if (hostFlag) hostFlag.hidden = false;
     document.body.classList.add('hosted');
-    window.setTimeout(() => showWhisper('现在，我也在你这边了。', 3200), 900);
+
+    const heroSub = $('.hero-sub');
+    const heroLede = $('.hero-lede');
+    if (heroSub) heroSub.innerHTML = '欢迎回来。<br />现在你也住在这里了。';
+    if (heroLede) heroLede.textContent = '灯是你关的。房间现在是你的了。';
+
+    window.setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: (reducedMotion.matches || staticMode) ? 'auto' : 'smooth' });
+      showWhisper('现在，轮到你被介绍了。', 3600);
+    }, 500);
   }
 
   /* ---------- fake camera permission ---------- */
@@ -993,7 +1073,7 @@
         showPermission();
         return;
       }
-      openDreamModal();
+      showFaceFlash(openDreamModal);
     });
   }
 
@@ -1001,7 +1081,7 @@
     permissionAllow.addEventListener('click', () => {
       hidePermission();
       setCameraState('allowed');
-      showCameraFeed(() => openDreamModal());
+      showCameraFeed(() => showFaceFlash(openDreamModal));
     });
   }
 
@@ -1009,7 +1089,7 @@
     permissionDeny.addEventListener('click', () => {
       hidePermission();
       setCameraState('denied');
-      openDreamModal();
+      showFaceFlash(openDreamModal);
     });
   }
 
@@ -1152,7 +1232,12 @@
   updateUI();
 
   if (hosted) {
+    applyLamp(true);
     document.body.classList.add('hosted');
     if (hostFlag) hostFlag.hidden = false;
+    const heroSub = $('.hero-sub');
+    const heroLede = $('.hero-lede');
+    if (heroSub) heroSub.innerHTML = '欢迎回来。<br />现在你也住在这里了。';
+    if (heroLede) heroLede.textContent = '灯是你关的。房间现在是你的了。';
   }
 })();

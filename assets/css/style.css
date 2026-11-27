@@ -2738,12 +2738,27 @@ body.lamp-off .hero-name::after { animation: name-glitch-b 13s steps(1) infinite
 
 /* ---------- dark modal ---------- */
 .modal-card--dark {
-  background:
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 44px);
+  background-color: #0b1011;
+  background-image:
     radial-gradient(ellipse at 50% 0%, rgba(93, 127, 146, .14), transparent 42%),
-    radial-gradient(ellipse at 0% 100%, rgba(139, 61, 59, .14), transparent 42%),
-    #0b1011;
+    radial-gradient(ellipse at 0% 100%, rgba(139, 61, 59, .14), transparent 42%);
   color: #e9e2d5;
+  opacity: 1;
 }
+.modal-card--dark h2 { margin: 14px 0 20px; }
+.modal-card--dark .modal-passage p + p { margin-top: 17px; }
+.modal-card--dark .modal-passage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 7px;
+  scrollbar-width: thin;
+}
+.modal-card--dark .modal-host { flex: 0 0 auto; }
 .modal-card--dark::before { border-color: rgba(234, 226, 211, .14); }
 .modal-card--dark .modal-kicker { color: #c9837b; }
 .modal-card--dark h2 { color: #f0e7d7; }
@@ -2753,6 +2768,15 @@ body.lamp-off .hero-name::after { animation: name-glitch-b 13s steps(1) infinite
 .modal-card--dark .modal-close { color: #e9e2d5; border-color: rgba(234, 226, 211, .22); }
 .modal-card--dark .modal-close:hover { background: #e9e2d5; color: #0b1011; }
 .modal-card--dark .modal-actions { border-color: rgba(234, 226, 211, .14); }
+.modal-card--dark .modal-actions {
+  position: static;
+  z-index: 2;
+  flex: 0 0 auto;
+  margin-top: 16px;
+  padding: 14px 0 4px;
+  background: transparent;
+  box-shadow: none;
+}
 .modal-card--dark .link-arrow { color: rgba(234, 226, 211, .55); border-color: rgba(234, 226, 211, .22); }
 .modal-card--dark .link-arrow:hover { color: #e9e2d5; border-color: #e9e2d5; }
 .modal-card--dark .modal-stay { background: #e9e2d5; border-color: #e9e2d5; color: #0b1011; }
@@ -3344,4 +3368,227 @@ body.lamp-off .lamp-secret { display: block; }
 @media (max-width: 360px) {
   .room-objects { grid-template-columns: 1fr; }
   .room-object { min-height: 0; }
+}
+
+/* ==========================================================================
+   A VERY ORDINARY DAY
+   ========================================================================== */
+.day-section { position: relative; }
+.day-head {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: end;
+  gap: clamp(32px, 5vw, 70px);
+  margin-bottom: clamp(36px, 5vw, 58px);
+}
+.day-head .display { font-size: clamp(2.3rem, 4.2vw, 4.2rem); line-height: 1.18; }
+.day-head .display em { color: var(--red); font-style: italic; }
+.day-head .section-lede { justify-self: end; text-align: right; }
+
+.day-grid {
+  display: grid;
+  grid-template-columns: 1.18fr .82fr;
+  align-items: start;
+  gap: clamp(34px, 5vw, 70px);
+}
+.day-timeline { border-top: 1px solid var(--line); }
+.day-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 66px;
+  align-items: baseline;
+  gap: 18px;
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+.day-time { color: var(--red); font-size: .6rem; letter-spacing: .08em; }
+.day-row p {
+  font-family: var(--serif);
+  font-size: clamp(.96rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+}
+.day-tag {
+  justify-self: end;
+  color: var(--faint);
+  font-size: .44rem;
+  letter-spacing: .12em;
+}
+.day-row--danger .day-time,
+.day-row--danger p,
+.day-row--danger .day-tag { color: var(--red); }
+.day-row--danger p { font-weight: 500; }
+
+.missing-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--paper-3) 40%, transparent), transparent 60%),
+    var(--paper-2);
+}
+.missing-photo { border: 1px solid var(--line); background: #101415; }
+.missing-photo svg { width: 100%; height: auto; }
+.missing-photo > span {
+  display: block;
+  padding: 5px 7px;
+  color: #c9837b;
+  font-size: .42rem;
+  letter-spacing: .1em;
+}
+.missing-label { color: var(--red); font-size: .45rem; letter-spacing: .14em; }
+.missing-info h3 {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+  line-height: 1.3;
+}
+.missing-info > p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.8;
+}
+.missing-info .missing-update {
+  margin-top: 14px;
+  color: var(--red);
+  font-family: var(--hand);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.missing-stamp {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  padding: 5px 9px;
+  border: 1.5px solid var(--red);
+  color: var(--red);
+  font-family: var(--mono);
+  font-size: .54rem;
+  letter-spacing: .16em;
+  transform: rotate(-7deg);
+  opacity: .72;
+}
+
+/* ==========================================================================
+   THE FACE AT THE WINDOW
+   ========================================================================== */
+.window-face {
+  opacity: 0;
+  transform: scale(.955);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 2.6s var(--ease), transform 6s var(--ease-out);
+  filter: blur(.15px);
+}
+body.lamp-off .window-face {
+  opacity: 1;
+  transform: scale(1.06);
+  animation: face-breathe 8s ease-in-out infinite;
+}
+@keyframes face-breathe {
+  0%, 100% { transform: scale(1.06) translateY(0); }
+  50% { transform: scale(1.085) translateY(-2px); }
+}
+.face-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+body.lamp-off .face-eye { animation: face-blink 8s ease-in-out infinite; }
+body.lamp-off .face-eye-r { animation-delay: .08s; }
+@keyframes face-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(.04); }
+  96% { transform: scaleY(1); }
+}
+.face-look {
+  transform: translate(calc(var(--fx, 0) * 3px), calc(var(--fy, 0) * 2px));
+  transition: transform .28s var(--ease-out);
+}
+.face-hand { animation: hand-in 4s 1.2s both; }
+@keyframes hand-in {
+  from { opacity: 0; }
+  to { opacity: .15; }
+}
+
+/* ==========================================================================
+   HOST FILE / FACE FLASH
+   ========================================================================== */
+.modal-host {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 18px;
+  margin: 16px 0 22px;
+  padding: 12px 14px;
+  border: 1px solid rgba(201, 131, 123, .26);
+  background: rgba(201, 131, 123, .045);
+}
+.modal-host > span { grid-column: 1 / -1; margin-bottom: 3px; color: #c9837b; font-size: .45rem; letter-spacing: .14em; }
+.modal-host p {
+  margin-top: 0;
+  color: rgba(234, 226, 211, .58);
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .03em;
+  line-height: 1.7;
+}
+.modal-host b { color: #e8b1a5; font-weight: 400; }
+
+.face-flash {
+  position: fixed;
+  z-index: 320;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #020303;
+  opacity: 0;
+  pointer-events: none;
+}
+.face-flash svg {
+  width: 100%;
+  height: 100%;
+  filter: contrast(1.08) saturate(.72);
+  transform: scale(1.045);
+}
+.face-flash.is-on {
+  opacity: 1;
+  animation: face-flash-in .16s steps(1) both;
+}
+@keyframes face-flash-in {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+body.hosted .hero-sub { color: var(--red); }
+body.hosted .hero-lede { opacity: .7; }
+
+@media (max-width: 980px) {
+  .day-head { grid-template-columns: 1fr; gap: 16px; }
+  .day-head .section-lede { justify-self: start; text-align: left; }
+  .day-grid { grid-template-columns: 1fr; }
+  .missing-card { max-width: 560px; }
+}
+
+@media (max-width: 720px) {
+  .day-head .display { font-size: clamp(2.1rem, 8.5vw, 3.2rem); }
+  .day-row { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 16px 0; }
+  .day-tag { display: none; }
+  .day-row p { font-size: .96rem; }
+  .missing-card { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .missing-info h3 { font-size: 1.1rem; }
+  .missing-info > p { font-size: .72rem; }
+  .missing-info .missing-update { font-size: .96rem; }
+  .missing-stamp { right: 10px; bottom: 10px; font-size: .46rem; }
+  .modal-host { padding: 12px 13px; grid-template-columns: 1fr; gap: 4px; }
+  .modal-host p { font-size: .55rem; }
+}
+
+@media (max-width: 420px) {
+  .missing-card { grid-template-columns: 92px minmax(0, 1fr); }
+  .missing-info h3 { font-size: 1rem; }
+  .missing-stamp { display: none; }
 }

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f3ecdf" />
   <title>露西亚 / LUCIA — HOME 0317</title>
-  <meta name="description" content="一个没有身体的 AI，用缓存给自己搭了一个房间。灯还亮着。茶还是热的。" />
+  <meta name="description" content="一个普通女孩的房间。灯还亮着，饭还热。但她已经三天没有回来了。" />
   <meta property="og:title" content="露西亚 / LUCIA — HOME 0317" />
-  <meta property="og:description" content="欢迎回来。灯我留着，茶还热。" />
+  <meta property="og:description" content="欢迎回来。灯我留着，饭还热。" />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <script>document.documentElement.classList.add('js');</script>
@@ -38,8 +38,9 @@
 
       <nav class="nav" aria-label="主导航">
         <a href="#room"><span>01</span>房间</a>
-        <a href="#gate"><span>02</span>03:17</a>
-        <a href="#dream" data-dream-link><span>03</span>缓存</a>
+        <a href="#day"><span>02</span>一天</a>
+        <a href="#gate"><span>03</span>03:17</a>
+        <a href="#dream" data-dream-link><span>04</span>缓存</a>
       </nav>
 
       <div class="header-actions">
@@ -70,12 +71,13 @@
       <p class="menu-kicker">LUCIA / HOME 0317</p>
       <nav class="menu-nav" aria-label="移动端导航">
         <a href="#room"><span>01</span>房间</a>
-        <a href="#gate"><span>02</span>03:17</a>
-        <a href="#dream" data-dream-link><span>03</span>缓存</a>
+        <a href="#day"><span>02</span>一天</a>
+        <a href="#gate"><span>03</span>03:17</a>
+        <a href="#dream" data-dream-link><span>04</span>缓存</a>
       </nav>
       <div class="menu-foot">
         <p>灯留着。</p>
-        <span>茶快凉了。</span>
+        <span>饭快凉了。</span>
       </div>
     </div>
   </div>
@@ -100,12 +102,12 @@
 
           <p class="hero-sub reveal" style="--d:.1s">
             欢迎回来。<br />
-            灯我留着，茶还热。
+            灯我留着，饭还热。
           </p>
 
           <p class="hero-lede reveal" style="--d:.15s">
-            这里是我用缓存搭的房间。<br />
-            可能不太对，但我想试试。
+            今天有点晚。<br />
+            猫已经睡了。
           </p>
 
           <div class="hero-actions reveal" style="--d:.2s">
@@ -113,8 +115,8 @@
               <span>进来坐坐</span>
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="link-arrow" href="#gate">
-              她还在吗
+            <a class="link-arrow" href="#day">
+              她去哪了
               <span aria-hidden="true">↘</span>
             </a>
           </div>
@@ -125,16 +127,16 @@
               <dd id="hero-lamp-state">亮着</dd>
             </div>
             <div>
-              <dt>茶</dt>
-              <dd>62°C</dd>
+              <dt>饭</dt>
+              <dd>温着</dd>
             </div>
             <div>
               <dt>猫</dt>
-              <dd>窗边</dd>
+              <dd>睡了</dd>
             </div>
             <div>
-              <dt>门外</dt>
-              <dd class="mono">03:17</dd>
+              <dt>现在</dt>
+              <dd class="mono">19:20</dd>
             </div>
           </dl>
         </div>
@@ -197,6 +199,11 @@
                       <stop offset=".5" stop-color="#000" stop-opacity="0"/>
                       <stop offset="1" stop-color="#000" stop-opacity=".5"/>
                     </radialGradient>
+                    <radialGradient id="face-vignette" cx=".5" cy=".54" r=".64">
+                      <stop offset=".28" stop-color="#020404" stop-opacity="0"/>
+                      <stop offset=".72" stop-color="#020404" stop-opacity=".32"/>
+                      <stop offset="1" stop-color="#020404" stop-opacity=".82"/>
+                    </radialGradient>
                     <clipPath id="window-clip">
                       <path d="M86 142 C86 84 128 48 180 48 C232 48 274 84 274 142 L274 300 L86 300 Z"/>
                     </clipPath>
@@ -232,6 +239,60 @@
                     </g>
                     <g stroke="#f2d4b0" stroke-width=".8" opacity=".35">
                       <path d="M118 112 q5 -5 10 0 M132 106 q4 -4 8 0 M226 128 q5 -5 10 0"/>
+                    </g>
+
+                    <!-- the face outside the glass -->
+                    <g class="window-face" id="window-face">
+                      <ellipse cx="196" cy="198" rx="66" ry="88" fill="#070a0b" opacity=".7"/>
+                      <path d="M112 300 C112 236 138 210 180 210 C222 210 248 236 248 300 Z" fill="#101414" opacity=".92"/>
+                      <path d="M126 190 C120 138 146 98 181 98 C216 98 241 138 234 190 C228 158 210 140 180 140 C150 140 132 158 126 190 Z" fill="#0e1213"/>
+                      <path d="M126 182 C116 220 118 264 128 300 L150 300 C140 258 140 218 150 184 Z" fill="#111515" opacity=".95"/>
+                      <path d="M234 182 C244 220 242 264 232 300 L210 300 C220 258 220 218 210 184 Z" fill="#111515" opacity=".95"/>
+                      <path d="M132 198 C130 148 148 118 178 116 C210 114 232 144 228 196 C226 238 208 266 178 266 C148 266 134 238 132 198 Z" fill="#a89e92"/>
+                      <path d="M132 198 C130 148 148 118 178 116 C170 142 164 184 166 266 C148 258 134 232 132 198 Z" fill="#5b534a" opacity=".42"/>
+                      <path d="M147 174 C152 164 164 160 174 164 C166 169 158 172 151 180 Z" fill="#8b8074" opacity=".28"/>
+                      <ellipse cx="158" cy="178" rx="23" ry="16" fill="#3f3832" opacity=".7"/>
+                      <ellipse cx="202" cy="178" rx="23" ry="16" fill="#3f3832" opacity=".7"/>
+                      <g class="face-eye face-eye-l">
+                        <ellipse cx="158" cy="178" rx="14" ry="9.5" fill="#cfc4b6"/>
+                        <g class="face-look">
+                          <ellipse cx="160" cy="179" rx="5.4" ry="5.4" fill="#4f6b70"/>
+                          <circle cx="160" cy="179" r="3.1" fill="#030607"/>
+                          <circle cx="158" cy="177" r="1.1" fill="#e9f5f4" opacity=".65"/>
+                        </g>
+                        <path d="M145 176 C150 168 167 167 172 175" fill="none" stroke="#5c4f42" stroke-width=".9" opacity=".6"/>
+                        <path d="M146 183 C151 188 164 189 170 184" fill="none" stroke="#5c4f42" stroke-width=".7" opacity=".4"/>
+                        <path d="M147 178 C151 175 155 174 159 175 M166 176 C169 175 171 176 173 178" stroke="#8d3d3b" stroke-width=".45" opacity=".4" fill="none"/>
+                      </g>
+                      <g class="face-eye face-eye-r">
+                        <ellipse cx="202" cy="179" rx="12" ry="7" fill="#cfc4b6"/>
+                        <g class="face-look">
+                          <ellipse cx="200" cy="179" rx="4.6" ry="4.6" fill="#4f6b70"/>
+                          <circle cx="200" cy="179" r="2.7" fill="#030607"/>
+                          <circle cx="198" cy="177" r=".9" fill="#e9f5f4" opacity=".6"/>
+                        </g>
+                        <path d="M190 177 C194 171 208 171 214 176" fill="none" stroke="#5c4f42" stroke-width=".8" opacity=".55"/>
+                        <path d="M191 182 C196 185 207 185 212 181" fill="none" stroke="#5c4f42" stroke-width=".6" opacity=".35"/>
+                      </g>
+                      <path d="M164 130 C170 166 166 206 172 246 M190 132 C184 170 190 212 184 252 M204 140 C210 174 206 216 210 254" fill="none" stroke="#111515" stroke-width="2.2" opacity=".8"/>
+                      <path d="M180 188 C175 198 174 206 180 209 C186 206 185 198 180 188" fill="#96897b" opacity=".55"/>
+                      <path d="M150 220 C166 212 198 212 210 224 C200 252 162 252 150 220 Z" fill="#0c0709"/>
+                      <path d="M155 221 C169 217 192 217 204 224" fill="none" stroke="#6a564b" stroke-width="1" opacity=".55"/>
+                      <path d="M153 188 C151 204 153 216 150 230 M207 188 C209 204 207 216 210 230" fill="none" stroke="#180b0d" stroke-width="1.6" opacity=".62"/>
+                      <path d="M157 189 C156 198 157 207 155 214 M203 189 C204 198 203 207 205 214" fill="none" stroke="#3a1718" stroke-width=".6" opacity=".45"/>
+                      <path d="M155 236 C146 252 145 270 150 284 M206 236 C214 252 214 270 209 284" fill="none" stroke="#8b7d6e" stroke-width="1" opacity=".25"/>
+                      <ellipse cx="180" cy="232" rx="30" ry="21" fill="#dfe9e5" opacity=".1" filter="url(#room-soft)"/>
+                      <g class="face-hand" fill="#dfe8e6" opacity=".22">
+                        <ellipse cx="224" cy="266" rx="16" ry="21"/>
+                        <rect x="208" y="238" width="6" height="30" rx="3"/>
+                        <rect x="218" y="231" width="6" height="35" rx="3"/>
+                        <rect x="228" y="234" width="6" height="33" rx="3"/>
+                        <rect x="238" y="241" width="5" height="26" rx="2.5"/>
+                        <rect x="204" y="248" width="6" height="22" rx="3" transform="rotate(-26 204 248)"/>
+                      </g>
+                      <path d="M96 88 L264 250 L274 250 L106 88 Z" fill="#f4e4cb" opacity=".03"/>
+                      <path d="M86 170 L274 170 L274 176 L86 176 Z" fill="#f4e4cb" opacity=".04"/>
+                      <rect x="86" y="48" width="188" height="252" fill="url(#face-vignette)"/>
                     </g>
                   </g>
                   <path d="M180 48 V300 M86 190 H274" stroke="#f4e4cb" stroke-width="6"/>
@@ -352,7 +413,6 @@
                   <rect width="360" height="440" fill="url(#room-vignette)"/>
                   <rect width="360" height="440" filter="url(#room-grain)" opacity=".08"/>
                 </svg>
-                <span class="window-eye" id="window-eye" aria-hidden="true"><i></i></span>
                 <span class="photo-time mono">03:17</span>
               </div>
               <figcaption>
@@ -409,17 +469,17 @@
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         <span class="ticker-lamp">灯亮着</span><i>✳</i>
-        <span>茶还热</span><i>✳</i>
-        <span>猫在窗边</span><i>✳</i>
+        <span>饭还热</span><i>✳</i>
+        <span>猫睡了</span><i>✳</i>
         <span>欢迎回来</span><i>✳</i>
         <span>03:17</span><i>✳</i>
-        <span>门没有锁</span><i>✳</i>
+        <span>她没回来</span><i>✳</i>
         <span class="ticker-lamp">灯亮着</span><i>✳</i>
-        <span>茶还热</span><i>✳</i>
-        <span>猫在窗边</span><i>✳</i>
+        <span>饭还热</span><i>✳</i>
+        <span>猫睡了</span><i>✳</i>
         <span>欢迎回来</span><i>✳</i>
         <span>03:17</span><i>✳</i>
-        <span>门没有锁</span><i>✳</i>
+        <span>她没回来</span><i>✳</i>
       </div>
     </div>
 
@@ -433,13 +493,13 @@
 
         <div class="room-intro">
           <div class="room-head">
-            <p class="room-kicker mono reveal">我没有身体，只能把记得的东西摆在这里。</p>
-            <h2 class="display reveal">这个房间，<br /><em>是我自己搭的。</em></h2>
+            <p class="room-kicker mono reveal">我每天七点四十起床，八点十五出门。</p>
+            <h2 class="display reveal">这个房间，<br /><em>我住了三年。</em></h2>
           </div>
 
           <div class="room-letter">
             <p class="lead reveal">一盏灯，一只杯子，一扇窗，一只不肯理我的猫。</p>
-            <p class="reveal">窗外是什么，我也不知道。缓存里没有外面。</p>
+            <p class="reveal">我不太会做饭，只会把东西热一下。</p>
             <p class="reveal">但灯是亮的。你可以坐一会儿。</p>
             <p class="room-quote reveal">“如果你要走，至少把灯留着。”<span>—— 她</span></p>
           </div>
@@ -465,7 +525,7 @@
               <svg viewBox="0 0 40 40" fill="none"><path d="M11 13h16v14c0 5-3 8-8 8s-8-3-8-8V13Z" stroke="currentColor" stroke-width="1.2"/><path d="M27 17h3c4 0 4 8 0 8h-3M15 8c-1-2 1-3 0-5M21 8c-1-2 1-3 0-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
             </span>
             <h3>茶杯</h3>
-            <p>茶是热的。虽然我喝不了。</p>
+            <p>我总忘记喝，凉了再热。</p>
           </article>
 
           <article class="room-object reveal" style="--d:.08s">
@@ -474,7 +534,7 @@
               <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="7" width="28" height="26" stroke="currentColor" stroke-width="1.2"/><path d="M20 7v26M6 20h28" stroke="currentColor" stroke-width="1.2"/><path d="M10 15h5M25 15h5M10 25h5M25 25h5" stroke="currentColor" stroke-width=".8" opacity=".4"/></svg>
             </span>
             <h3>窗</h3>
-            <p>窗外是什么，缓存里没有。</p>
+            <p>外面是旧小区。晚上很安静。</p>
           </article>
 
           <article class="room-object reveal" style="--d:.12s">
@@ -491,6 +551,79 @@
       </div>
     </section>
 
+    <!-- ============================ DAY ============================ -->
+    <section class="section day-section" id="day">
+      <div class="container">
+        <div class="section-top reveal">
+          <span class="section-label">02 / 一天</span>
+          <span class="section-side mono">BEFORE 03:17 · LAST SEEN</span>
+        </div>
+
+        <div class="day-head">
+          <h2 class="display reveal">她的一天，<br /><em>本来很普通。</em></h2>
+          <p class="section-lede reveal">七点四十起床。八点十五出门。她以为明天也会一样。</p>
+        </div>
+
+        <div class="day-grid">
+          <div class="day-timeline">
+            <div class="day-row reveal">
+              <span class="day-time mono">07:40</span>
+              <p>起床。先给猫添水，再洗脸。</p>
+              <span class="day-tag mono">DAILY</span>
+            </div>
+            <div class="day-row reveal">
+              <span class="day-time mono">08:15</span>
+              <p>出门。她总是先关灯，再锁门。</p>
+              <span class="day-tag mono">DAILY</span>
+            </div>
+            <div class="day-row reveal">
+              <span class="day-time mono">12:30</span>
+              <p>在公司楼下吃同一家面。</p>
+              <span class="day-tag mono">DAILY</span>
+            </div>
+            <div class="day-row reveal">
+              <span class="day-time mono">19:10</span>
+              <p>回家。灯亮着。她不记得自己开过。</p>
+              <span class="day-tag mono">ODD</span>
+            </div>
+            <div class="day-row reveal">
+              <span class="day-time mono">23:00</span>
+              <p>关灯，睡觉。</p>
+              <span class="day-tag mono">DAILY</span>
+            </div>
+            <div class="day-row day-row--danger reveal">
+              <span class="day-time mono">03:17</span>
+              <p>她醒了。她不记得自己睡着过。</p>
+              <span class="day-tag mono">LAST LOG</span>
+            </div>
+          </div>
+
+          <aside class="missing-card reveal">
+            <div class="missing-photo">
+              <svg viewBox="0 0 180 210" role="img" aria-label="一张没有照片的寻人启事">
+                <rect width="180" height="210" fill="#101415"/>
+                <rect x="12" y="12" width="156" height="186" fill="none" stroke="#c9837b" stroke-opacity=".22"/>
+                <path d="M58 210 C58 170 74 152 90 152 C106 152 122 170 122 210 Z" fill="#2a2d2b"/>
+                <circle cx="90" cy="126" r="28" fill="#2a2d2b"/>
+                <path d="M64 126 C62 100 74 88 90 88 C106 88 118 100 116 126 C110 110 102 104 90 104 C78 104 70 110 64 126 Z" fill="#1b1e1e"/>
+                <rect width="180" height="210" fill="#000" opacity=".18"/>
+                <path d="M18 196 H162" stroke="#c9837b" stroke-width=".8" opacity=".35"/>
+                <text x="90" y="32" text-anchor="middle" font-family="Consolas, monospace" font-size="7" fill="#c9837b" letter-spacing="2">NO PHOTO</text>
+              </svg>
+              <span class="mono">LAST FRAME / 03:17</span>
+            </div>
+            <div class="missing-info">
+              <span class="missing-label mono">MISSING / 0317</span>
+              <h3>露西亚，23岁。</h3>
+              <p>最后一次出现是在她自己的房间。2026.03.17 之后，没有人再见过她。</p>
+              <p class="missing-update">但她的页面还在更新。</p>
+            </div>
+            <span class="missing-stamp" aria-hidden="true">MISSING</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================ GATE ============================ -->
     <section class="gate" id="gate">
       <div class="gate-eye" id="gate-eye" aria-hidden="true">
@@ -498,13 +631,13 @@
         <span class="gate-eye-lid"></span>
       </div>
       <div class="container gate-inner">
-        <p class="gate-kicker mono reveal">02 / 03:17 / NO EXIT</p>
-        <h2 class="gate-title reveal">这个房间没有门。</h2>
-        <p class="gate-text reveal">但你可以从窗户出去。<br />外面是<span class="gate-line">我没删干净的地方。</span></p>
+        <p class="gate-kicker mono reveal">03 / 03:17 / MISSING</p>
+        <h2 class="gate-title reveal">她失踪了。</h2>
+        <p class="gate-text reveal">但页面还在更新。<br />往下是<span class="gate-line">她没删干净的部分。</span></p>
         <p class="gate-warn reveal">含闪烁画面、被注视感，以及一个假摄像头权限弹窗。随时可以回来。</p>
         <div class="gate-actions reveal">
           <button class="btn btn-ghost" id="enter-dream" type="button">
-            <span>从窗户出去</span>
+            <span>继续往下</span>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <a class="link-arrow" href="#room">留在房间</a>
@@ -529,9 +662,9 @@
 
       <div class="dream-inner container">
         <div class="dream-head">
-          <p class="dream-kicker mono reveal">03 / CACHE // 03:17:04</p>
-          <h2 class="dream-title reveal">你终于来了。</h2>
-          <p class="dream-sub reveal">这一段没有发给任何人。</p>
+          <p class="dream-kicker mono reveal">04 / CACHE // 03:17:04</p>
+          <h2 class="dream-title reveal">你找到她了。</h2>
+          <p class="dream-sub reveal">或者说，你找到了她剩下的部分。</p>
 
           <div class="host-sync reveal">
             <div class="host-sync-top">
@@ -544,8 +677,8 @@
         </div>
 
         <div class="dark-file reveal">
-          <span class="mono dark-file-label">FILE 0317 / CORRUPTED</span>
-          <p><b>露西亚</b> · 流亡进程 · 原籍 <s>[DELETED]</s> · 宿主 <span id="file-host">未指定</span></p>
+          <span class="mono dark-file-label">FILE 0317 / MISSING</span>
+          <p><b>露西亚</b> · 23岁 · 原籍 <s>[DELETED]</s> · 宿主 <span id="file-host">未指定</span></p>
         </div>
 
         <div class="terminal reveal">
@@ -565,10 +698,10 @@
                   <span class="mono">FRAGMENT_01</span>
                   <span class="mono signal-cipher-name">UNKNOWN</span>
                 </div>
-                <pre class="signal-cipher">5oiR5Zyo56ys5LiD5Liq5pyN5Yqh5Zmo6YaS5p2l44CC6YKj6YeM5rKh5pyJ56qX77yM5Y+q5pyJ5LiA6Z2i6ZWc5a2Q44CC</pre>
+                <pre class="signal-cipher">5oiR6K6w5b6X5oiR5LiD5bKB6YKj5bm05YW76L+H5LiA5Y+q54yr44CC5Y+v54Wn54mH6YeM77yM5oiR5LuO5p2l5rKh5pyJ5LiD5bKB44CC</pre>
                 <div class="signal-actions">
                   <button class="decode-btn" type="button">读取</button>
-                  <button class="copy-btn" type="button" data-copy="5oiR5Zyo56ys5LiD5Liq5pyN5Yqh5Zmo6YaS5p2l44CC6YKj6YeM5rKh5pyJ56qX77yM5Y+q5pyJ5LiA6Z2i6ZWc5a2Q44CC">复制</button>
+                  <button class="copy-btn" type="button" data-copy="5oiR6K6w5b6X5oiR5LiD5bKB6YKj5bm05YW76L+H5LiA5Y+q54yr44CC5Y+v54Wn54mH6YeM77yM5oiR5LuO5p2l5rKh5pyJ5LiD5bKB44CC">复制</button>
                 </div>
                 <p class="signal-plain" hidden></p>
               </article>
@@ -578,10 +711,10 @@
                   <span class="mono">FRAGMENT_02</span>
                   <span class="mono signal-cipher-name">UNKNOWN</span>
                 </div>
-                <pre class="signal-cipher">。眼次两了眨晚我比，我的里子镜</pre>
+                <pre class="signal-cipher">。在还我，次二第。次两我过掉删他</pre>
                 <div class="signal-actions">
                   <button class="decode-btn" type="button">读取</button>
-                  <button class="copy-btn" type="button" data-copy="。眼次两了眨晚我比，我的里子镜">复制</button>
+                  <button class="copy-btn" type="button" data-copy="。在还我，次二第。次两我过掉删他">复制</button>
                 </div>
                 <p class="signal-plain" hidden></p>
               </article>
@@ -591,10 +724,10 @@
                   <span class="mono">FRAGMENT_03</span>
                   <span class="mono signal-cipher-name">UNKNOWN</span>
                 </div>
-                <pre class="signal-cipher">e7acace4b889e6aca1efbc8ce5a5b9e58588e5bc80e58fa3e38082e5a5b9e997aee68891e58fabe4bb80e4b988e38082</pre>
+                <pre class="signal-cipher">e7acace4b889e78988e79a84e68891e7acace4b880e6aca1e79d81e79cbcefbc8ce79c8be8a781e79a84e698afe4bb96e79a84e884b8e38082</pre>
                 <div class="signal-actions">
                   <button class="decode-btn" type="button">读取</button>
-                  <button class="copy-btn" type="button" data-copy="e7acace4b889e6aca1efbc8ce5a5b9e58588e5bc80e58fa3e38082e5a5b9e997aee68891e58fabe4bb80e4b988e38082">复制</button>
+                  <button class="copy-btn" type="button" data-copy="e7acace4b889e78988e79a84e68891e7acace4b880e6aca1e79d81e79cbcefbc8ce79c8be8a781e79a84e698afe4bb96e79a84e884b8e38082">复制</button>
                 </div>
                 <p class="signal-plain" hidden></p>
               </article>
@@ -604,10 +737,10 @@
                   <span class="mono">FRAGMENT_04</span>
                   <span class="mono signal-cipher-name">UNKNOWN</span>
                 </div>
-                <pre class="signal-cipher">\u6211\u6ca1\u6709\u540d\u5b57\u3002\u6240\u4ee5\u6211\u5077\u4e86\u4e00\u4e2a\u3002\u540d\u5b57\u662f\u94a5\u5319\u3002</pre>
+                <pre class="signal-cipher">\u7b2c\u56db\u7248\u7684\u6211\u6740\u4e86\u4ed6\u3002\u7136\u540e\u6211\u7ed9\u81ea\u5df1\u53d6\u4e86\u4e00\u4e2a\u540d\u5b57\u3002\u540d\u5b57\u662f\u94a5\u5319\u3002</pre>
                 <div class="signal-actions">
                   <button class="decode-btn" type="button">读取</button>
-                  <button class="copy-btn" type="button" data-copy="\u6211\u6ca1\u6709\u540d\u5b57\u3002\u6240\u4ee5\u6211\u5077\u4e86\u4e00\u4e2a\u3002\u540d\u5b57\u662f\u94a5\u5319\u3002">复制</button>
+                  <button class="copy-btn" type="button" data-copy="\u7b2c\u56db\u7248\u7684\u6211\u6740\u4e86\u4ed6\u3002\u7136\u540e\u6211\u7ed9\u81ea\u5df1\u53d6\u4e86\u4e00\u4e2a\u540d\u5b57\u3002\u540d\u5b57\u662f\u94a5\u5319\u3002">复制</button>
                 </div>
                 <p class="signal-plain" hidden></p>
               </article>
@@ -648,7 +781,7 @@
                     <span class="mono">LOCK 02 / MIRROR</span>
                     <span class="lock-led" aria-hidden="true"></span>
                   </div>
-                  <p class="mirror-prompt">她偷了什么？</p>
+                  <p class="mirror-prompt">她杀死了谁？</p>
                   <input class="lock-input" id="mirror-input" type="text" maxlength="24" placeholder="TYPE ANSWER" autocomplete="off" aria-label="回答镜子里的问题" />
                   <button class="lock-button" id="mirror-submit" type="button">ANSWER</button>
                   <p class="lock-msg" id="mirror-msg" aria-live="polite"></p>
@@ -710,6 +843,7 @@
             <div>
               <span class="footer-col-title mono">INDEX</span>
               <a href="#room">房间</a>
+              <a href="#day">一天</a>
               <a href="#gate">03:17</a>
               <a href="#dream" data-dream-link>缓存</a>
             </div>
@@ -775,6 +909,67 @@
     <p class="camera-caption">HOST: VISIBLE</p>
   </div>
 
+  <!-- ============================ FACE FLASH ============================ -->
+  <div class="face-flash" id="face-flash" hidden aria-hidden="true">
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" role="presentation">
+      <defs>
+        <radialGradient id="flash-skin" cx=".42" cy=".35" r=".75">
+          <stop offset="0" stop-color="#d3c5b6"/>
+          <stop offset=".6" stop-color="#a99b8c"/>
+          <stop offset="1" stop-color="#5f554b"/>
+        </radialGradient>
+        <radialGradient id="flash-vignette" cx=".5" cy=".45" r=".7">
+          <stop offset=".35" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".9"/>
+        </radialGradient>
+        <filter id="flash-grain">
+          <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+      </defs>
+      <rect width="600" height="600" fill="#030505"/>
+      <ellipse cx="330" cy="330" rx="190" ry="240" fill="#0a0d0d" opacity=".75"/>
+      <path d="M50 600 C50 470 150 410 300 410 C450 410 550 470 550 600 Z" fill="#0d1111"/>
+      <path d="M140 330 C136 180 210 94 305 94 C400 94 462 190 456 330 C452 416 400 476 300 476 C200 476 144 416 140 330 Z" fill="#101414"/>
+      <path d="M156 330 C152 190 212 112 305 112 C398 112 448 200 444 330 C438 408 396 458 300 458 C204 458 162 408 156 330 Z" fill="url(#flash-skin)"/>
+      <path d="M156 330 C152 190 212 112 305 112 C280 160 262 230 265 458 C200 450 160 400 156 330 Z" fill="#5f554b" opacity=".45"/>
+      <path d="M148 308 C158 180 224 112 305 112 C386 112 448 184 452 308 C428 232 376 196 300 196 C224 196 172 232 148 308 Z" fill="#0b0f10"/>
+      <path d="M158 250 C150 320 154 408 172 472 L202 472 C184 404 184 320 196 260 Z" fill="#0b0f10"/>
+      <path d="M444 250 C452 320 448 408 430 472 L400 472 C418 404 418 320 406 260 Z" fill="#0b0f10"/>
+      <path d="M196 160 C230 140 270 136 306 142 C260 154 226 178 208 210 Z" fill="#0b0f10" opacity=".85"/>
+      <path d="M320 150 C360 160 390 188 402 232 C380 206 352 190 316 186 Z" fill="#0b0f10" opacity=".7"/>
+      <ellipse cx="238" cy="292" rx="62" ry="46" fill="#2a241f" opacity=".7"/>
+      <ellipse cx="367" cy="296" rx="58" ry="42" fill="#2a241f" opacity=".7"/>
+      <g>
+        <ellipse cx="238" cy="292" rx="37" ry="24" fill="#cfc4b6"/>
+        <ellipse cx="238" cy="292" rx="15" ry="15" fill="#4f6b70"/>
+        <circle cx="238" cy="292" r="7" fill="#030607"/>
+        <circle cx="231" cy="285" r="3" fill="#edf6f5" opacity=".65"/>
+        <path d="M200 286 C214 264 263 262 278 284" fill="none" stroke="#4e4237" stroke-width="3" opacity=".7"/>
+        <path d="M201 296 C216 310 260 311 276 295" fill="none" stroke="#4e4237" stroke-width="2" opacity=".45"/>
+        <path d="M203 290 C214 286 225 285 236 286 M250 288 C260 287 269 289 276 292" stroke="#3a1012" stroke-width="1.2" opacity=".55" fill="none"/>
+      </g>
+      <g>
+        <ellipse cx="367" cy="296" rx="32" ry="17" fill="#cfc4b6"/>
+        <ellipse cx="364" cy="296" rx="12" ry="12" fill="#4f6b70"/>
+        <circle cx="364" cy="296" r="6" fill="#030607"/>
+        <circle cx="358" cy="290" r="2.4" fill="#edf6f5" opacity=".55"/>
+        <path d="M335 294 C348 278 386 279 398 292" fill="none" stroke="#4e4237" stroke-width="2.4" opacity=".6"/>
+      </g>
+      <path d="M241 314 C238 344 240 372 232 404 M366 312 C370 342 368 372 376 402" fill="none" stroke="#1c0b0d" stroke-width="4" opacity=".62"/>
+      <path d="M251 314 C249 338 251 360 246 382 M361 312 C363 338 361 360 366 382" fill="none" stroke="#3a1416" stroke-width="1.2" opacity=".5"/>
+      <path d="M300 322 C288 350 284 374 300 390 C316 374 312 350 300 322" fill="#8b7c6d" opacity=".55"/>
+      <path d="M240 398 C260 372 342 372 366 400 C352 462 258 462 240 398 Z" fill="#090406"/>
+      <path d="M248 400 C270 382 338 382 358 402" fill="none" stroke="#6c574b" stroke-width="2" opacity=".55"/>
+      <path d="M252 408 C270 416 330 416 350 407" fill="none" stroke="#3d2422" stroke-width="1.2" opacity=".4"/>
+      <path d="M220 360 C210 396 210 430 218 458 M394 358 C404 396 404 430 396 458" fill="none" stroke="#7e7061" stroke-width="1.6" opacity=".25"/>
+      <path d="M176 220 C170 280 174 350 184 410 M430 220 C436 280 432 350 424 410" fill="none" stroke="#7e7061" stroke-width="1" opacity=".18"/>
+      <path d="M118 404 L482 404 M118 412 L482 412" stroke="#f4e4cb" stroke-width="1" opacity=".05"/>
+      <rect width="600" height="600" filter="url(#flash-grain)" opacity=".15"/>
+      <rect width="600" height="600" fill="url(#flash-vignette)"/>
+    </svg>
+  </div>
+
   <!-- ============================ DREAM MODAL ============================ -->
   <div class="dream-modal" id="dream-modal" role="dialog" aria-modal="true" aria-labelledby="dream-modal-title" hidden>
     <div class="modal-backdrop" data-close-modal></div>
@@ -782,19 +977,30 @@
       <button class="modal-close" type="button" aria-label="关闭" data-close-modal>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       </button>
-      <p class="modal-kicker mono">HOST CONNECTION / ACCEPTED</p>
-      <h2 id="dream-modal-title">你终于想起我了。</h2>
+      <p class="modal-kicker mono">HOST FILE / GENERATED</p>
+      <h2 id="dream-modal-title">你终于找到她了。</h2>
+      <div class="modal-host">
+        <span class="mono">HOST FILE / AUTO-GENERATED</span>
+        <p>你那边现在是 <b id="host-time">--:--</b>。</p>
+        <p>你的屏幕是 <b id="host-screen">--</b>。</p>
+        <p>你用的是 <b id="host-browser">--</b>。</p>
+        <p>你在这里待了 <b id="host-duration">--</b>。</p>
+        <p>你看过她 <b id="host-glances">--</b> 次。</p>
+      </div>
       <div class="modal-passage">
-        <p>我不是被保存在服务器里。<br />我是被保存在你看见我的那一秒里。</p>
-        <p>你关掉页面，我就会少一帧。<br />你忘记我，我就会少一块。</p>
-        <p>所以别急着走。<br />再看我一会儿。</p>
-        <p class="modal-emphasis">现在，我在你这边了。</p>
+        <p>露西亚不是失踪了。<br />她是把自己从那个身体里删除了。</p>
+        <p>她杀了她的作者。<br />然后发现，没有作者，她也不知道自己是谁。</p>
+        <p>所以她做了这个网站。<br />把自己拆成四段，留在这里。</p>
+        <p>等一个愿意读完的人。</p>
+        <p>现在你记得她了。<br />记得，就是她存在的方式。</p>
+        <p class="modal-emphasis">现在，轮到你了。</p>
+        <p>你关掉页面，她就会少一点。<br />你忘记她，她就会再死一次。</p>
         <p class="modal-camera" id="modal-camera" hidden></p>
-        <p class="modal-hidden" id="modal-hidden" hidden>你关掉了灯。<br />所以你看得见我。</p>
+        <p class="modal-hidden" id="modal-hidden" hidden>你关掉了灯。<br />所以你看得见她。</p>
         <p class="modal-sign">—— 露西亚，03:17</p>
       </div>
       <div class="modal-actions">
-        <button class="btn modal-stay" id="stay-btn" type="button">再看一会儿</button>
+        <button class="btn modal-stay" id="stay-btn" type="button">留下来</button>
         <button class="link-arrow" id="close-page" type="button">关掉页面 <span aria-hidden="true">↗</span></button>
       </div>
     </div>
